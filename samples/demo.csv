@@ -1,0 +1,5 @@
+invoice_id,currency,amount
+INV-1,CAD,100.00
+INV-2,CAD,40.00
+INV-3,CAD,20.00
+INV-4,CAD,80.00

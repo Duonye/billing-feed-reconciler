@@ -1,0 +1,51 @@
+name: Build and SQL Server verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: CI_only_Synthetic_57!xyz
+        ports: [14330:1433]
+        options: >-
+          --health-cmd="/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'CI_only_Synthetic_57!xyz' -C -Q 'SELECT 1' -b -o /dev/null"
+          --health-interval=10s --health-timeout=5s --health-retries=20
+    env:
+      TEST_SQL_CONNECTION: Server=localhost,14330;User Id=sa;Password=CI_only_Synthetic_57!xyz;TrustServerCertificate=true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore BillingFeedReconciler.slnx --locked-mode -m:1
+      - run: dotnet build BillingFeedReconciler.slnx -c Release --no-restore -m:1
+      - run: dotnet test tests/Reconciler.Tests/Reconciler.Tests.csproj -c Release --no-build --logger trx --results-directory TestResults
+      - run: dotnet tool restore
+      - run: dotnet ef migrations has-pending-model-changes --project src/Reconciler
+        env:
+          ConnectionStrings__Billing: ${{ env.TEST_SQL_CONNECTION }}
+      - run: docker compose build
+        env:
+          SQL_PASSWORD: CI_only_Synthetic_57!xyz
+          ACCESS_KEY: CI_only_access_key_not_a_production_credential
+      - name: HTTP demonstration with failure recovery
+        shell: pwsh
+        env:
+          SQL_PASSWORD: CI_only_Synthetic_57!xyz
+          ACCESS_KEY: CI_only_access_key_not_a_production_credential
+          MOCK_FAIL_ONCE: 'true'
+        run: |
+          docker compose up -d
+          ./scripts/demo.ps1 -BaseUrl http://localhost:5080 -AccessKey $env:ACCESS_KEY -ExpectFirstFailure -EvidencePath TestResults/demo.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: TestResults

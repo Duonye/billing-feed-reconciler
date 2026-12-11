@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.env
+*.user
+TestResults/
+work/
+outputs/
+**/appsettings.*.json
+!**/appsettings.json
