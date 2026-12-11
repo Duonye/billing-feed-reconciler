@@ -2,7 +2,9 @@
 
 A personal backend portfolio project in C#, ASP.NET Core 10 and SQL Server. A billing CSV and a synthetic payment feed disagree; the application explains discrepancies and safely retries failed imports. Individually built, project class **Personal**, no coursework provenance. All supplied records are synthetic.
 
-**Status:** implemented MVP, local build and unit tests verified. SQL integration, container execution, CI and deployment verification are pending. See [verification](docs/verification.md). No public URL or remote repository has been created.
+**Status:** public source, **31 passing CI tests**, actual SQL Server integration and container HTTP recovery/rerun verified. Browser interaction and deployment remain unverified. See [verification](docs/verification.md).
+
+[Repository](https://github.com/Duonye/billing-feed-reconciler) · [Passing SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48866169115) · [Saved synthetic demo evidence](docs/evidence/ci-demo.json). No hosted application has been deployed.
 
 ## Quick start
 

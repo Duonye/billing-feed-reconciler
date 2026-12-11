@@ -1,0 +1,134 @@
+{
+  "review": {
+    "attempts": [
+      {
+        "id": "f9021135-4c5d-431e-b260-6b3fa80755c2",
+        "batchId": "1bff119b-61e6-42e5-a53d-e29fe30250e9",
+        "correlationId": "ae040d3d5c024b489a9cc70d34508cab",
+        "startedAt": "2026-12-11T20:13:42.7272738+00:00",
+        "finishedAt": "2026-12-11T20:13:42.7397305+00:00",
+        "status": "Completed",
+        "failureCode": null,
+        "detailsJson": null
+      },
+      {
+        "id": "cd035dad-b26c-4d74-a693-cc0af86e2c58",
+        "batchId": "1bff119b-61e6-42e5-a53d-e29fe30250e9",
+        "correlationId": "fff5480a5abf40e0a3d413c1a790602d",
+        "startedAt": "2026-12-11T20:13:42.564086+00:00",
+        "finishedAt": "2026-12-11T20:13:42.6611558+00:00",
+        "status": "Completed",
+        "failureCode": null,
+        "detailsJson": null
+      },
+      {
+        "id": "6a9af6a7-158d-442a-8140-14f6b6acd5af",
+        "batchId": "1bff119b-61e6-42e5-a53d-e29fe30250e9",
+        "correlationId": "a8731ef2d7144e9e984e92d151990cca",
+        "startedAt": "2026-12-11T20:13:42.2420178+00:00",
+        "finishedAt": "2026-12-11T20:13:42.3932547+00:00",
+        "status": "Failed",
+        "failureCode": "PaymentApiHttp503",
+        "detailsJson": null
+      }
+    ],
+    "findings": [
+      {
+        "id": 5,
+        "attemptId": "f9021135-4c5d-431e-b260-6b3fa80755c2",
+        "invoiceId": "INV-1",
+        "classification": "Matched",
+        "detail": "One payment, exact currency and amount"
+      },
+      {
+        "id": 6,
+        "attemptId": "f9021135-4c5d-431e-b260-6b3fa80755c2",
+        "invoiceId": "INV-2",
+        "classification": "DuplicatePayment",
+        "detail": "2 payment occurrences; partial payments and multiple settlements require review"
+      },
+      {
+        "id": 7,
+        "attemptId": "f9021135-4c5d-431e-b260-6b3fa80755c2",
+        "invoiceId": "INV-3",
+        "classification": "MissingPayment",
+        "detail": "No payment for invoice"
+      },
+      {
+        "id": 8,
+        "attemptId": "f9021135-4c5d-431e-b260-6b3fa80755c2",
+        "invoiceId": "INV-4",
+        "classification": "AmountMismatch",
+        "detail": "Expected 80.00; received 75.00; partial payments unsupported"
+      },
+      {
+        "id": 1,
+        "attemptId": "cd035dad-b26c-4d74-a693-cc0af86e2c58",
+        "invoiceId": "INV-1",
+        "classification": "Matched",
+        "detail": "One payment, exact currency and amount"
+      },
+      {
+        "id": 2,
+        "attemptId": "cd035dad-b26c-4d74-a693-cc0af86e2c58",
+        "invoiceId": "INV-2",
+        "classification": "DuplicatePayment",
+        "detail": "2 payment occurrences; partial payments and multiple settlements require review"
+      },
+      {
+        "id": 3,
+        "attemptId": "cd035dad-b26c-4d74-a693-cc0af86e2c58",
+        "invoiceId": "INV-3",
+        "classification": "MissingPayment",
+        "detail": "No payment for invoice"
+      },
+      {
+        "id": 4,
+        "attemptId": "cd035dad-b26c-4d74-a693-cc0af86e2c58",
+        "invoiceId": "INV-4",
+        "classification": "AmountMismatch",
+        "detail": "Expected 80.00; received 75.00; partial payments unsupported"
+      }
+    ]
+  },
+  "after": {
+    "count": 4,
+    "totals": [
+      {
+        "currency": "CAD",
+        "amount": 255.0
+      }
+    ]
+  },
+  "before": {
+    "count": 4,
+    "totals": [
+      {
+        "currency": "CAD",
+        "amount": 255.0
+      }
+    ]
+  },
+  "recovery": {
+    "id": "cd035dad-b26c-4d74-a693-cc0af86e2c58",
+    "batchId": "1bff119b-61e6-42e5-a53d-e29fe30250e9",
+    "correlationId": "fff5480a5abf40e0a3d413c1a790602d",
+    "startedAt": "2026-12-11T20:13:42.564086+00:00",
+    "finishedAt": "2026-12-11T20:13:42.6611558+00:00",
+    "status": "Completed",
+    "failureCode": null,
+    "detailsJson": null
+  },
+  "observedAt": "2026-12-11T20:13:42.8531218+00:00",
+  "firstAttempt": {
+    "id": "6a9af6a7-158d-442a-8140-14f6b6acd5af",
+    "batchId": "1bff119b-61e6-42e5-a53d-e29fe30250e9",
+    "correlationId": "a8731ef2d7144e9e984e92d151990cca",
+    "startedAt": "2026-12-11T20:13:42.2420178+00:00",
+    "finishedAt": "2026-12-11T20:13:42.3932547+00:00",
+    "status": "Failed",
+    "failureCode": "PaymentApiHttp503",
+    "detailsJson": null
+  },
+  "batchId": "1bff119b-61e6-42e5-a53d-e29fe30250e9"
+}

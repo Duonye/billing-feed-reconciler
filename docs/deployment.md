@@ -1,6 +1,6 @@
 # Deployment preparation and cost decision
 
-Researched 2026-12-11. **No resources provisioned, remote repository published or deployment attempted.** User approval is required before paid resources or publication. The portfolio repository `Duonye/portfolio-website` is out of scope and untouched.
+Researched 2026-12-11. **No hosted resources provisioned or application deployment attempted.** The user authorized public source publication and CI: [repository](https://github.com/Duonye/billing-feed-reconciler), [passing SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48866169115). Paid resources and deployment are still explicitly prohibited until a further decision. The portfolio repository `Duonye/portfolio-website` is out of scope and untouched.
 
 ## Recommended managed option
 
@@ -20,9 +20,9 @@ This option has more maintenance: host patches, firewall/TLS, SQL security, disk
 
 ## Release checklist and safe commands
 
-1. Get an actual SQL Server and run all integration tests, then local Compose HTTP demo (including FailOnce) and browser import/retry. Record real outputs.
-2. Review source and dependency audit, pin tested container image digests, commit, then obtain approval to create/publish a repository. Proposed repo name: `Duonye/billing-feed-reconciler`; it does not exist as a verified remote yet. No push is authorized by mere presence of this proposal.
-3. After approval, publish and inspect the GitHub Actions run. Record reviewed commit SHA, CI run URL and downloadable evidence. A configured workflow is not a passing run.
+1. SQL integration, Compose HTTP recovery/rerun and container build checks have passed in CI. Complete browser import/retry and record real observations.
+2. Source publication is authorized and complete. Before deployment, finish the release dependency/license review and pin tested container image digests. No blanket source license has been selected.
+3. Reviewed implementation commit `dfed90d43d4d089daff9ac69c925303ec1839506` passed [run 48866169115](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48866169115). The verification artifact contains TRX and HTTP demo JSON; durable synthetic demo evidence is also stored in docs/evidence. Recheck the actual release commit before deployment.
 4. Present concrete region/subscription quote and topology. Obtain paid-resource/deployment approval. Do not put secrets in commands, source, screenshots or CI logs.
 5. Build immutable images; inject secrets; run reviewed EF migration via a one-shot privileged job. App runtime uses only required table permissions and application lock capability. Use trusted encrypted SQL connections (`Encrypt=true;TrustServerCertificate=false`) outside local containers.
 6. Start internal mock and app, verify health, TLS and authorization, then run `scripts/demo.ps1` against the actual application URL. For hosted failure recovery, configure a fresh isolated demo database and fail-once mock; avoid deleting public history.
