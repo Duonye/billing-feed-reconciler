@@ -1,6 +1,6 @@
 # Product rules and acceptance criteria
 
-Version 1, 2026-12-11. Owner: individual portfolio developer. Class: Personal. Source: user requirements and the accessible Drive `How_to_Construct_Project_Specifications.docx`. User authorized implementation; paid provisioning and publication require a separate decision.
+Version 1, 2026-12-11. Maintainer: Daniel Allison. Use-case class: Industry. Development context: individually built portfolio project. Source: user requirements and the accessible Drive `How_to_Construct_Project_Specifications.docx`. Implementation is authorized; paid provisioning and publication require a separate decision.
 
 ## User need and scope
 

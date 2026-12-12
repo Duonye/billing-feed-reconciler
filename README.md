@@ -1,6 +1,6 @@
 # Billing Feed Reconciler
 
-A personal backend portfolio project in C#, ASP.NET Core 10 and SQL Server. A billing CSV and a synthetic payment feed disagree; the application explains discrepancies and safely retries failed imports. Individually built, project class **Personal**, no coursework provenance. All supplied records are synthetic.
+An independently built backend portfolio project in C#, ASP.NET Core 10 and SQL Server. A billing CSV and a synthetic payment feed disagree; the application explains discrepancies and safely retries failed imports. Individually built, use-case class **Industry**, no coursework provenance. All supplied records are synthetic.
 
 **Status:** public source, **31 passing CI tests**, actual SQL Server integration and container HTTP recovery/rerun verified. Browser interaction and deployment remain unverified. See [verification](docs/verification.md).
 

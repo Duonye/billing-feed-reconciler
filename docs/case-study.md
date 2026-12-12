@@ -1,6 +1,6 @@
 # Billing Feed Reconciler — portfolio case study
 
-**Personal · individual implementation · C# / ASP.NET Core / SQL Server**
+**Industry use case · individual implementation · C# / ASP.NET Core / SQL Server**
 
 ## Problem
 
