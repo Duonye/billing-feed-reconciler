@@ -31,7 +31,7 @@ UTF-8 with optional BOM; LF or CRLF; exact header `invoice_id,currency,amount`. 
 | R5 | Concurrent retry requests serialize ledger changes; all durable payment IDs remain unique | Six-retry SQL test plus primary-key test |
 | R6 | Page failure/timeout commits no payments/results, retains safe failure code, allows retry | Client tests; SQL second-page recovery; HTTP FailOnce demo |
 | R7 | Reviewer can upload, inspect ledger, batches, attempt outcomes, errors and rerun | Static interface implemented; browser verification pending |
-| R8 | History persists across app restart, schema uses migrations, health reflects schema availability | SQL migrations; restart smoke check pending |
+| R8 | History persists across app restart, migrations manage schema; protected on-demand SQL diagnostic reflects schema availability while platform probes stay process-only | SQL migrations and health routing tests; hosted restart/pause smoke check pending |
 | R9 | Logs have operation IDs and no request bodies, secrets or connection strings | Explicit structured logging; manual source review |
 
 Requirements with unrun SQL/browser/deployment evidence are not marked verified. No latency, availability or capacity claims are made.

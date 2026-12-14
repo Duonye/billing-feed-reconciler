@@ -1,32 +1,61 @@
-# Deployment preparation and cost decision
+# Deployment decision and release gates
 
-Researched 2026-12-11. **No hosted resources provisioned or application deployment attempted.** The user authorized public source publication and CI: [repository](https://github.com/Duonye/billing-feed-reconciler), [passing SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48866169115). Paid resources and deployment are still explicitly prohibited until a further decision. The portfolio repository `Duonye/portfolio-website` is out of scope and untouched.
+Updated 2026-12-14. The owner selected **OVHcloud VPS-1** for fixed subscription
+cost and maintenance experience. The maximum is **CAD 10 total per month**,
+including taxes and fees. The owner approved Singapore and the verified
+CAD 8.25/month checkout total, then completed payment privately. OVH's detailed
+tracker confirmed delivery, and key-based SSH/server reboot were verified.
+The service is live at https://vps-61a02ffb.vps.ovh.ca/ . HTTPS API verification,
+SQL Express integration tests, concurrency, restart and backup restoration passed.
+Browser verification and screenshot remain pending. Do not purchase another VPS.
 
-## Recommended managed option
+See [OVH deployment configuration and maintenance runbook](../infra/ovh/README.md).
+The standalone Compose preparation runs a TLS reverse proxy, ASP.NET Core app,
+internal mock API and SQL Server Express on one x86-64 Linux VPS. Runtime SQL
+credentials are separate from the migration administrator. Only 80/443 publish
+publicly; SSH is restricted to operator addresses. No load balancer is needed.
 
-Azure Container Apps Consumption for the ASP.NET Core container and an internal mock container, plus Azure SQL Database free tier where the subscription qualifies. This uses a managed SQL Server engine compatible with the EF SQL Server provider; it is not a PostgreSQL substitution. Confirm `sp_getapplock`, constraints and migrations by running the SQL suite against the selected database before release. Tests create/drop random databases, so use a separate appropriately privileged test server; never give production runtime that privilege.
+The verified checkout total is CAD 7.30 before tax + CAD 0.95 tax = **CAD 8.25/month**.
+The live configurator confirmed No commitment on 2026-12-14; Ubuntu 22.04 and
+included standard backup were selected, with no optional extras. Singapore's
+500 GB traffic allocation is followed by a published 10 Mbps bandwidth cap.
+North America had no VPS-1 stock; the owner explicitly approved Singapore.
+After activation, confirm Canadian-dollar recurring billing,
+renewal price, included IPv4/standard backup, setup charges and actual tax. Do
+not buy annual prepayment or optional addons. No paid domain or backup service
+is budgeted; offsite backups require an existing unpaid operator destination.
+Provider renewal increases require review before the next payment. Stopping a
+server does not cancel its subscription.
 
-Published free allocations: Container Apps offers 180000 vCPU-seconds, 360000 GiB-seconds and 2 million requests/month per subscription; scale-to-zero has no usage charges. [Official pricing](https://azure.microsoft.com/en-us/pricing/details/container-apps/). Azure SQL free tier lists 100000 vCore-seconds, 32 GB data and 32 GB backup storage/month per database; select automatic pause at free-limit exhaustion to prevent database compute overage. Eligibility and feature conditions apply. [Official SQL free tier](https://learn.microsoft.com/en-us/azure/azure-sql/database/free-tier?view=azuresql-db).
+## Historical Azure preparation
 
-The minimal demo **may cost US$0 for covered compute/database use**, but this is not an all-in quote or cost ceiling. Registry, logging ingestion/retention, outbound transfer, private endpoints, backups beyond allocation, domains, taxes and usage beyond grants can cost money. The public calculator does not expose a reliable region-specific payable rate without region/account selection. Before provisioning, obtain a calculator quote for the user's selected region/currency/subscription, include app and mock allocations together, and approve a monthly budget. Suggested initial budget for review: US$10/month maximum intended spend, not an enforceable platform hard cap. Azure budget alerts alone do not stop spend. Configure SQL auto-pause/free-limit behavior, app min replicas 0/max 1, logging limits and an explicit shutdown plan. Frequent readiness probes or imports can prevent database auto-pause and cause cold-start/user-visible delays.
+[Azure templates](../infra/azure/README.md) and the
+[Azure cost review](azure-cost-review.md) remain for decision history. Azure was
+superseded because the proposed consumption app did not enforce the owner's
+CAD 10 total ceiling. Azure budget alerts do not stop charges. No Azure resource
+creation is part of the selected plan. Earlier estimates of free/light usage
+were conditional, not all-in spending guarantees.
 
-Operations: TLS ingress, internal-only mock, separate migration job, secret references or managed identity for SQL, restricted runtime DB user, readiness/liveness, request timeouts allowing bounded imports plus startup, key rotation and retention/restore checks. SQL free-tier exhaustion may suspend the demo until the next period. Container/API and SQL cold starts must be tested, not assumed instant.
+## Verification and release
 
-## Lower fixed-cost alternative
+Public source: [Duonye/billing-feed-reconciler](https://github.com/Duonye/billing-feed-reconciler).
+Historical development-topology evidence: [passing SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48867056043).
+See [dated verification](verification.md) for exact evidence and limitations.
+OVH release commit `2977a64d750ff26ee76c8842b3374b452dde8a66` passed
+[SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/49371179815).
+The deployed API demonstration and recovery results are recorded separately from
+CI. API access requires the private access key, which is not published; reviewers
+must obtain it privately from the owner. No real billing data is accepted for this demo.
 
-An x86-64 VPS running Docker, ASP.NET Core, internal mock and **SQL Server Express**. Express is free; Developer is licensed for development/test and must not be used as a production database. [Microsoft edition terms](https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-2022?view=sql-server-ver17). A concrete current comparison: Hetzner CX23 (4 GB RAM) is listed at EUR 5.49/month before VAT in its 2026 price adjustment; allow separate IPv4, backups and storage costs and validate chosen location at checkout. [Provider price adjustment](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/). Prefer an 8 GB machine if memory pressure warrants; do not assert the 4 GB configuration has passed load verification.
+For subsequent releases: retain the CAD 10 ceiling; review the actual release commit and CI;
+pin reviewed image digests; validate production Compose and limited-user SQL
+permissions on actual SQL Server; configure SSH/firewall/TLS; apply migrations
+once; demonstrate failed import, retry and rerun with invariant ledger counts and
+amounts; verify browser behavior and restart persistence; complete an offsite
+backup/restore drill. Record the URL, commit, CI, JSON and screenshot only after
+observing them. Keep the access key out of public screenshots and instructions.
 
-This option has more maintenance: host patches, firewall/TLS, SQL security, disk limits, off-server backups and restore drills. No load balancer is necessary for one instance. Compose is local-only and deliberately binds to loopback; production requires a reviewed reverse proxy and Express configuration, not simply exposing port 5080 or 1433. Exact payable quote, region, backup policy and licensing review precede purchase.
-
-## Release checklist and safe commands
-
-1. SQL integration, Compose HTTP recovery/rerun and container build checks have passed in CI. Complete browser import/retry and record real observations.
-2. Source publication is authorized and complete. Before deployment, finish the release dependency/license review and pin tested container image digests. No blanket source license has been selected.
-3. Reviewed implementation commit `dfed90d43d4d089daff9ac69c925303ec1839506` passed [run 48866169115](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48866169115). The verification artifact contains TRX and HTTP demo JSON; durable synthetic demo evidence is also stored in docs/evidence. Recheck the actual release commit before deployment.
-4. Present concrete region/subscription quote and topology. Obtain paid-resource/deployment approval. Do not put secrets in commands, source, screenshots or CI logs.
-5. Build immutable images; inject secrets; run reviewed EF migration via a one-shot privileged job. App runtime uses only required table permissions and application lock capability. Use trusted encrypted SQL connections (`Encrypt=true;TrustServerCertificate=false`) outside local containers.
-6. Start internal mock and app, verify health, TLS and authorization, then run `scripts/demo.ps1` against the actual application URL. For hosted failure recovery, configure a fresh isolated demo database and fail-once mock; avoid deleting public history.
-7. Verify deployed count/totals before/after rerun, review errors and attempt history in the browser, restart app and verify retained history, capture a compact portfolio screenshot. Record actual URL, commit and observed evidence.
-8. Publish a short case study using only observed results and limitations. Provide safe authentication instructions without the write key; decide whether visitors should receive private access or a future read-only demo mode.
-
-Rollback: redeploy previous compatible image; do not automatically down-migrate or discard ledger history. Back up before destructive schema changes and restore into a new target if necessary. Migrations are separate from startup to prevent multi-instance schema races. No CD publishing step is configured; release remains a deliberate decision.
+Rollback uses a prior compatible app image. Database recovery restores a tested
+backup into a new target; never automatically down-migrate or delete history.
+Single-host downtime, unmeasured 4 GB capacity and operator-maintained backups
+are explicit MVP trade-offs. Duonye/portfolio-website remains out of scope.

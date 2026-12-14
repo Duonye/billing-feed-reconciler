@@ -10,7 +10,8 @@ Base URL for Compose: `http://localhost:5080`. JSON property names use camelCase
 | GET `/api/batches/{id}` | None | `{attempts,findings}`; absent batch returns empty collections |
 | GET `/api/ledger` | None | `{count,totals:[{currency,amount}]}` across distinct observed payment IDs |
 | GET `/health/live` | None | 200 if process serves HTTP |
-| GET `/health/ready` | None | 200 if database and Batches schema query succeeds, otherwise 503 |
+| GET `/health/ready` | None | 200 if app can receive HTTP; deliberately excludes database/dependency checks |
+| GET `/api/diagnostics/database` | X-Access-Key if configured | On-demand SQL Batches/schema check: 200 healthy or 503 unavailable; never use as a periodic platform probe |
 
 An import request can return HTTP 200 with `attempt.status` of `Invalid` or `Failed`; inspect the outcome, not only HTTP status. `Completed` means payment rows, findings and attempt completion committed together. 400 covers wrong content type or application CSV byte limit; Kestrel may return 413 above its 1 MB transport limit. 401 means missing/incorrect key. 429 means per-instance concurrency limit reached. Unhandled dependency/transport failures return 503 with safe `error` and `correlationId`; malformed UTF-8 currently falls into this generic error response rather than a row error. A disconnected request may leave a Started attempt. No guarantee every request reaches audit creation if SQL is unavailable.
 

@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-12-14T19:21:20.725225+00:00",
+  "concurrentRetries": 6,
+  "before": {
+    "count": 4,
+    "totals": [
+      {
+        "currency": "CAD",
+        "amount": 255.0
+      }
+    ]
+  },
+  "after": {
+    "count": 4,
+    "totals": [
+      {
+        "currency": "CAD",
+        "amount": 255.0
+      }
+    ]
+  },
+  "attemptsBefore": 3,
+  "attemptsAfter": 9,
+  "findingsAfter": 32,
+  "note": "All six concurrent HTTP responses asserted Completed; first artifact write failed due to directory ownership, corrected without rerunning imports."
+}

@@ -7,3 +7,9 @@ work/
 outputs/
 **/appsettings.*.json
 !**/appsettings.json
+infra/azure/*.private.*
+infra/azure/*.json
+infra/azure/*.bicepparam
+!infra/azure/*.example.bicepparam
+infra/ovh/*.private.*
+infra/ovh/backups.private/

@@ -19,7 +19,7 @@ To restore normal mock behavior, unset MOCK_FAIL_ONCE and recreate the mock serv
 - API HTTP failure/timeout/invalid payment: inspect safe failure code and correlation ID; resolve dependency or data issue; run batch again. No automatic delete/reinsert compensation.
 - Invalid CSV: review row errors; fix content, upload new batch. Unchanged retries remain Invalid.
 - Process crash: a Started attempt may remain. Confirm whether durable completed results exist; retry the batch. The SQL transaction rolls back uncommitted financial writes. Attempt status is audit history, not a lease or worker liveness signal.
-- SQL outage: readiness fails. Stop accepting imports, restore SQL access; interrupted attempts may lack finalized failure detail. Do not claim successful reconciliation from an HTTP timeout alone.
+- SQL outage: process readiness remains healthy so the host does not restart or repeatedly wake SQL. The protected `/api/diagnostics/database` check fails; imports may return dependency failures. Restore SQL access or let serverless resume complete, then check the diagnostic on demand and retry safely. Interrupted attempts may lack finalized failure detail. Do not claim successful reconciliation from an HTTP timeout alone.
 - Changed payment under the same ID: explicit conflict failure; investigate mock/source identity contract. Do not overwrite a previously observed payment to force a pass.
 - Lock contention: current writers serialize. Inspect request duration and safe dependency failures; reduce concurrent submissions. Do not remove unique constraints or bypass locking.
 

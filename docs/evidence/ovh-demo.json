@@ -1,0 +1,134 @@
+{
+  "recovery": {
+    "id": "c6d4859f-d7a1-4514-b0a3-50b511bd184e",
+    "batchId": "c305ac0d-f08e-4b5a-9d8b-b0c3e9322756",
+    "correlationId": "a420817a192c4e3392f2c97a41c4f622",
+    "startedAt": "2026-12-14T19:20:13.3352227+00:00",
+    "finishedAt": "2026-12-14T19:20:13.5446708+00:00",
+    "status": "Completed",
+    "failureCode": null,
+    "detailsJson": null
+  },
+  "after": {
+    "count": 4,
+    "totals": [
+      {
+        "currency": "CAD",
+        "amount": 255.0
+      }
+    ]
+  },
+  "before": {
+    "count": 4,
+    "totals": [
+      {
+        "currency": "CAD",
+        "amount": 255.0
+      }
+    ]
+  },
+  "firstAttempt": {
+    "id": "8a837c3b-4ab3-476d-817b-6644523b853d",
+    "batchId": "c305ac0d-f08e-4b5a-9d8b-b0c3e9322756",
+    "correlationId": "841cc787bbc742c2b22185f6f39850a4",
+    "startedAt": "2026-12-14T19:20:12.2832884+00:00",
+    "finishedAt": "2026-12-14T19:20:12.5925354+00:00",
+    "status": "Failed",
+    "failureCode": "PaymentApiHttp503",
+    "detailsJson": null
+  },
+  "batchId": "c305ac0d-f08e-4b5a-9d8b-b0c3e9322756",
+  "observedAt": "2026-12-14T19:20:14.4356361+00:00",
+  "review": {
+    "attempts": [
+      {
+        "id": "488f304f-df33-4884-836f-f11f15a4d548",
+        "batchId": "c305ac0d-f08e-4b5a-9d8b-b0c3e9322756",
+        "correlationId": "c75488a0df054311aa9f7fc50d4c7134",
+        "startedAt": "2026-12-14T19:20:13.7071759+00:00",
+        "finishedAt": "2026-12-14T19:20:13.7308234+00:00",
+        "status": "Completed",
+        "failureCode": null,
+        "detailsJson": null
+      },
+      {
+        "id": "c6d4859f-d7a1-4514-b0a3-50b511bd184e",
+        "batchId": "c305ac0d-f08e-4b5a-9d8b-b0c3e9322756",
+        "correlationId": "a420817a192c4e3392f2c97a41c4f622",
+        "startedAt": "2026-12-14T19:20:13.3352227+00:00",
+        "finishedAt": "2026-12-14T19:20:13.5446708+00:00",
+        "status": "Completed",
+        "failureCode": null,
+        "detailsJson": null
+      },
+      {
+        "id": "8a837c3b-4ab3-476d-817b-6644523b853d",
+        "batchId": "c305ac0d-f08e-4b5a-9d8b-b0c3e9322756",
+        "correlationId": "841cc787bbc742c2b22185f6f39850a4",
+        "startedAt": "2026-12-14T19:20:12.2832884+00:00",
+        "finishedAt": "2026-12-14T19:20:12.5925354+00:00",
+        "status": "Failed",
+        "failureCode": "PaymentApiHttp503",
+        "detailsJson": null
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "attemptId": "c6d4859f-d7a1-4514-b0a3-50b511bd184e",
+        "invoiceId": "INV-1",
+        "classification": "Matched",
+        "detail": "One payment, exact currency and amount"
+      },
+      {
+        "id": 2,
+        "attemptId": "c6d4859f-d7a1-4514-b0a3-50b511bd184e",
+        "invoiceId": "INV-2",
+        "classification": "DuplicatePayment",
+        "detail": "2 payment occurrences; partial payments and multiple settlements require review"
+      },
+      {
+        "id": 3,
+        "attemptId": "c6d4859f-d7a1-4514-b0a3-50b511bd184e",
+        "invoiceId": "INV-3",
+        "classification": "MissingPayment",
+        "detail": "No payment for invoice"
+      },
+      {
+        "id": 4,
+        "attemptId": "c6d4859f-d7a1-4514-b0a3-50b511bd184e",
+        "invoiceId": "INV-4",
+        "classification": "AmountMismatch",
+        "detail": "Expected 80.00; received 75.00; partial payments unsupported"
+      },
+      {
+        "id": 5,
+        "attemptId": "488f304f-df33-4884-836f-f11f15a4d548",
+        "invoiceId": "INV-1",
+        "classification": "Matched",
+        "detail": "One payment, exact currency and amount"
+      },
+      {
+        "id": 6,
+        "attemptId": "488f304f-df33-4884-836f-f11f15a4d548",
+        "invoiceId": "INV-2",
+        "classification": "DuplicatePayment",
+        "detail": "2 payment occurrences; partial payments and multiple settlements require review"
+      },
+      {
+        "id": 7,
+        "attemptId": "488f304f-df33-4884-836f-f11f15a4d548",
+        "invoiceId": "INV-3",
+        "classification": "MissingPayment",
+        "detail": "No payment for invoice"
+      },
+      {
+        "id": 8,
+        "attemptId": "488f304f-df33-4884-836f-f11f15a4d548",
+        "invoiceId": "INV-4",
+        "classification": "AmountMismatch",
+        "detail": "Expected 80.00; received 75.00; partial payments unsupported"
+      }
+    ]
+  }
+}

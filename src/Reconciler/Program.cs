@@ -1,6 +1,7 @@
 using Billing;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders(); builder.Logging.AddJsonConsole();
@@ -12,7 +13,7 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode = 429;
     options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(_ => RateLimitPartition.GetConcurrencyLimiter("instance", _ => new ConcurrencyLimiterOptions { PermitLimit = 8, QueueLimit = 0 }));
 });
-builder.Services.AddHealthChecks().AddCheck<DatabaseHealth>("sql");
+builder.Services.AddHealthChecks().AddCheck<DatabaseHealth>("sql", tags: ["database"]);
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 1_000_000);
 var app = builder.Build();
 if (args.Contains("--migrate")) { using var scope = app.Services.CreateScope(); await scope.ServiceProvider.GetRequiredService<Store>().Database.MigrateAsync(); return; }
@@ -29,7 +30,10 @@ app.Use(async (ctx, next) =>
 });
 app.UseDefaultFiles(); app.UseStaticFiles();
 app.UseRateLimiter();
-app.MapHealthChecks("/health/ready"); app.MapGet("/health/live", () => Results.Ok(new { status = "live" }));
+// Platform probes must not query SQL: doing so can prevent serverless auto-pause.
+app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = _ => false });
+app.MapGet("/health/live", () => Results.Ok(new { status = "live" }));
+app.MapHealthChecks("/api/diagnostics/database", new HealthCheckOptions { Predicate = check => check.Tags.Contains("database") });
 app.MapPost("/api/batches", async (HttpRequest request, Importer importer, HttpContext ctx, CancellationToken ct) =>
 {
     if (request.ContentType?.Split(';')[0] != "text/csv") return Results.BadRequest(new { error = "Content-Type must be text/csv" });
