@@ -1,0 +1,10 @@
+The backup set on file 1 is valid.
+Processed 544 pages for database 'BillingRestore_20261214', file 'Billing' on file 1.
+Processed 2 pages for database 'BillingRestore_20261214', file 'Billing_log' on file 1.
+RESTORE DATABASE successfully processed 546 pages in 0.023 seconds (185.292 MB/sec).
+Changed database context to 'BillingRestore_20261214'.
+JSON_F52E2B61-18A1-11d1-B105-00805F49916B                                                                                                                                                                                                                       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{"payments":4,"amount":255.00,"attempts":9,"findings":32}                                                                                                                                                                                                       
+
+(1 rows affected)

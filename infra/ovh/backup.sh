@@ -12,4 +12,7 @@ docker compose exec -T sql sh -c '
   /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "BACKUP DATABASE [Billing] TO DISK = N${quote}/var/opt/mssql/backup/Billing-$stamp.bak${quote} WITH CHECKSUM;"
 '
 docker compose cp sql:/var/opt/mssql/backup/. backups.private/
+if [ -n "${SUDO_UID:-}" ]; then
+  chown -R "$SUDO_UID:$SUDO_GID" backups.private
+fi
 printf '%s\n' 'Backup copied locally. Copy it off this VPS and perform a restore drill.'

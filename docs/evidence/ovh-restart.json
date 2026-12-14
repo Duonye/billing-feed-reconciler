@@ -1,0 +1,14 @@
+{
+  "appRestartVerified": true,
+  "ledger": {
+    "count": 4,
+    "totals": [
+      {
+        "currency": "CAD",
+        "amount": 255.0
+      }
+    ]
+  },
+  "attempts": 9,
+  "findings": 32
+}

@@ -4,9 +4,10 @@ Updated 2026-12-14. The owner selected **OVHcloud VPS-1** for fixed subscription
 cost and maintenance experience. The maximum is **CAD 10 total per month**,
 including taxes and fees. The owner approved Singapore and the verified
 CAD 8.25/month checkout total, then completed payment privately. OVH's detailed
-tracker now confirms payment validated/order accepted, with delivery in progress.
-No server connection or application deployment has been verified. Do not submit
-a duplicate purchase while the existing order is being validated.
+tracker confirmed delivery, and key-based SSH/server reboot were verified.
+The service is live at https://vps-61a02ffb.vps.ovh.ca/ . HTTPS API verification,
+SQL Express integration tests, concurrency, restart and backup restoration passed.
+Browser verification and screenshot remain pending. Do not purchase another VPS.
 
 See [OVH deployment configuration and maintenance runbook](../infra/ovh/README.md).
 The standalone Compose preparation runs a TLS reverse proxy, ASP.NET Core app,
@@ -40,9 +41,13 @@ were conditional, not all-in spending guarantees.
 Public source: [Duonye/billing-feed-reconciler](https://github.com/Duonye/billing-feed-reconciler).
 Historical development-topology evidence: [passing SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48867056043).
 See [dated verification](verification.md) for exact evidence and limitations.
-New OVH configuration is prepared locally, not published or deployed verification.
+OVH release commit `2977a64d750ff26ee76c8842b3374b452dde8a66` passed
+[SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/49371179815).
+The deployed API demonstration and recovery results are recorded separately from
+CI. API access requires the private access key, which is not published; reviewers
+must obtain it privately from the owner. No real billing data is accepted for this demo.
 
-Before release: approve final invoice; review the actual release commit and CI;
+For subsequent releases: retain the CAD 10 ceiling; review the actual release commit and CI;
 pin reviewed image digests; validate production Compose and limited-user SQL
 permissions on actual SQL Server; configure SSH/firewall/TLS; apply migrations
 once; demonstrate failed import, retry and rerun with invariant ledger counts and

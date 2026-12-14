@@ -2,9 +2,9 @@
 
 An independently built backend portfolio project in C#, ASP.NET Core 10 and SQL Server. A billing CSV and a synthetic payment feed disagree; the application explains discrepancies and safely retries failed imports. Individually built, use-case class **Industry**, no coursework provenance. All supplied records are synthetic.
 
-**Status:** public baseline has **31 passing CI tests**, actual SQL Server integration and container HTTP recovery/rerun verified. Health-check and OVHcloud VPS-1 deployment preparation have separate local evidence; the OVH topology is not yet published or deployed. OVHcloud Singapore was approved at CAD 8.25/month total; payment is validated and server delivery is pending. Browser interaction and deployment remain unverified. See [verification](docs/verification.md).
+**Status:** deployed at [the live HTTPS service](https://vps-61a02ffb.vps.ovh.ca/). Release CI passed 34 tests; live API failure/retry/rerun, concurrent retries, app restart persistence and SQL backup restoration passed. Browser interaction and portfolio screenshot remain pending. OVHcloud Singapore costs CAD 8.25/month including tax at the approved checkout. See [verification](docs/verification.md).
 
-[Repository](https://github.com/Duonye/billing-feed-reconciler) · [Passing SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48866169115) · [Saved synthetic demo evidence](docs/evidence/ci-demo.json). No hosted application has been deployed.
+[Repository](https://github.com/Duonye/billing-feed-reconciler) · [Passing SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/49371179815) · [Saved synthetic demo evidence](docs/evidence/ci-demo.json). The public UI requires a private API access key to import and review data; request demo access privately from the owner.
 
 ## Quick start
 

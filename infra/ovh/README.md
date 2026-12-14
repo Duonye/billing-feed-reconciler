@@ -1,8 +1,9 @@
 # OVHcloud VPS-1 deployment preparation
 
 Selected 2026-12-14 for predictable cost and hands-on maintenance. Industry use
-case; independently built, synthetic data only. **Owner completed checkout;
-payment validated and VPS delivery pending. No application deployed.**
+case; independently built, synthetic data only. **Deployed and API-verified:**
+https://vps-61a02ffb.vps.ovh.ca/ . Browser import/review and preview capture are
+still pending. Cost approved: CAD 8.25 total/month at checkout.
 Azure is retained as historical preparation, not the selected deployment.
 
 ## Approved cost and order status
@@ -11,9 +12,9 @@ The ceiling is **CAD 10 total in any month**, including tax and mandatory extras
 Checkout verified CAD 7.30/month + CAD 0.95 tax = **CAD 8.25 total/month**.
 The owner approved Singapore and this recurring cost, then completed checkout
 privately. The confirmation page says the order was processed; the detailed
-tracker subsequently confirmed payment validated and order accepted; delivery
-is in progress and availability pending. Do not place a duplicate order.
-No VPS connection is available yet.
+tracker subsequently confirmed payment validated, order accepted and delivery
+complete. SSH key access and reboot persistence were verified. No duplicate order
+was placed.
 Renewal billing and account controls still need review after activation.
 The live configurator confirmed CAD 7.30 before tax with **No commitment** on
 2026-12-14, standard automated backup discounted to CAD 0 and no optional addons.
@@ -42,7 +43,7 @@ does not cancel the subscription or its bill.
 
 ## Prepared topology and boundaries
 
-One supported x86-64 Linux host (Ubuntu 22.04 LTS candidate), Docker Engine and
+One x86-64 Linux host (Ubuntu 22.04.5 LTS), Docker Engine and
 Compose v2. Caddy terminates HTTPS on 80/443. Only the proxy publishes ports;
 app, mock and SQL are on an internal Docker network. No load balancer is needed
 for one host. The single machine is a deliberate availability limitation.
@@ -56,10 +57,13 @@ build machine/CI, not concurrently with SQL on this small host. Investigate OOM
 events; do not automatically purchase an upgrade. Express 2022's database limit
 is 10 GB, so review audit growth and storage. Logs rotate at 3 x 10 MB per service.
 
-Images are mandatory inputs and must be reviewed immutable digests, not floating
-tags. No images have been published by this preparation. A release still needs
-container validation, limited-user SQL verification, backup restore and the
-deployed demonstration. `compose.yaml` here is standalone, not an override of
+Images are mandatory inputs: reviewed immutable registry digests or local image
+IDs, not floating runtime tags. The first release built locally on the empty VPS
+with SQL stopped, then pinned the resulting local image IDs. No paid registry
+or image publication was needed. Repeat builds should use CI/a separate build
+machine or a planned maintenance window, never compete with SQL for memory.
+Container validation, limited-user SQL verification, backup restore and the
+deployed API demonstration passed. `compose.yaml` here is standalone, not an override of
 the root development configuration. Secrets are private env files; template
 values deliberately do not launch a usable deployment.
 
@@ -77,7 +81,8 @@ values deliberately do not launch a usable deployment.
    No paid domain purchase is assumed. Caddy persists certificates in its volume.
    [Caddy HTTPS guidance](https://caddyserver.com/docs/automatic-https).
 3. Deploy the reviewed source/configuration; from `infra/ovh`, copy `.env.example`
-   to `.env` and privately set digest references, hostname and certificate email.
+   to `.env` and privately set immutable image references and hostname. Certificate
+   registration does not transmit the owner's email; Caddy manages HTTPS without it.
    With `umask 077`, create the three files in `credentials.example.txt`.
    Restrict the project/secret directory to the operator. Never use shell tracing
    or print expanded configuration. Check `docker compose config --quiet`.
@@ -116,7 +121,7 @@ values deliberately do not launch a usable deployment.
 - Daily while active: check HTTPS, container status/restarts, disk free space and
   backup success. Use `docker stats --no-stream`, `df -h` and bounded logs; never
   paste environment dumps or private SQL in tickets. Investigate correlation IDs.
-- Backups: run `sh backup.sh` from this directory. It creates a SQL CHECKSUM full
+- Backups: run `sudo sh backup.sh` from this directory. It creates a SQL CHECKSUM full
   backup in a volume and copies it into ignored `backups.private/`. It does not
   schedule, upload or delete anything. Copy backups off the VPS to an existing
   encrypted operator destination and confirm receipt. Keep seven daily copies
@@ -143,9 +148,14 @@ values deliberately do not launch a usable deployment.
 
 ## Verification limits
 
-Prepared locally only. Docker is unavailable on this Windows workspace; this
-stack, SQL Express permissions, Caddy TLS, firewall, memory limits and backup /
-restore have not been executed. Existing SQL/container CI evidence covers the
-development topology, not this production configuration. No host or public
-application URL exists yet. No paid resources, publication or portfolio changes
-are authorized beyond the single approved VPS; portfolio changes remain out of scope.
+The VPS passed 29 unit/client tests and 5 actual SQL Express integration tests;
+the published release branch also passed CI. Public HTTPS, process health,
+restricted runtime SQL grants, failed import/retry/rerun, six concurrent HTTP
+retries, app restart persistence and SQL backup/restore/DBCC were verified.
+See [dated evidence](../../docs/verification.md) for image identities and results.
+An off-server backup was copied to the operator's Windows machine and protected
+with current-user DPAPI; decryptability was checked. This is a completed manual
+backup, not scheduled offsite protection. Browser checks, screenshot, scheduled
+SQL backups/offsite copying, provider renewal controls and sustained load testing
+remain outstanding. Host firewall is active; provider edge-firewall configuration
+has not been verified. Do not add paid resources; portfolio changes remain out of scope.
