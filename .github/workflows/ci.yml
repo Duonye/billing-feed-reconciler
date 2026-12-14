@@ -11,7 +11,7 @@ jobs:
         image: mcr.microsoft.com/mssql/server:2022-latest
         env:
           ACCEPT_EULA: Y
-          MSSQL_PID: Developer
+          MSSQL_PID: Express
           MSSQL_SA_PASSWORD: CI_only_Synthetic_57!xyz
         ports: [14330:1433]
         options: >-
@@ -44,6 +44,14 @@ jobs:
         run: |
           docker compose up -d
           ./scripts/demo.ps1 -BaseUrl http://localhost:5080 -AccessKey $env:ACCESS_KEY -ExpectFirstFailure -EvidencePath TestResults/demo.json
+      - name: Validate OVH deployment configuration
+        shell: bash
+        run: |
+          for name in sql migration app; do
+            printf 'PLACEHOLDER=ci-only\n' > "infra/ovh/$name.private.env"
+          done
+          APP_IMAGE=app:ci MOCK_IMAGE=mock:ci SQL_IMAGE=mcr.microsoft.com/mssql/server:2022-latest CADDY_IMAGE=caddy:2 SITE_HOST=http://localhost docker compose -f infra/ovh/compose.yaml config --quiet
+          docker run --rm -e SITE_HOST=http://localhost -v "$PWD/infra/ovh/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile
       - if: always()
         uses: actions/upload-artifact@v4
         with:

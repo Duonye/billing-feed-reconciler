@@ -4,3 +4,5 @@
 .env
 work
 outputs
+**/*.private.*
+**/backups.private

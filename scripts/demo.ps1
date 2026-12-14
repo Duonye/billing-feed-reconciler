@@ -4,6 +4,8 @@ $headers=@{'X-Access-Key'=$AccessKey}
 $ready=$false
 for($i=0;$i -lt 60;$i++){try{Invoke-RestMethod "$BaseUrl/health/ready" -TimeoutSec 2 | Out-Null;$ready=$true;break}catch{Start-Sleep -Seconds 2}}
 if(-not $ready){throw 'App readiness failed'}
+$database=Invoke-WebRequest "$BaseUrl/api/diagnostics/database" -Headers $headers -TimeoutSec 60
+if($database.StatusCode -ne 200){throw 'Database/schema diagnostic failed; readiness alone does not establish SQL availability'}
 $csv=Get-Content "$PSScriptRoot/../samples/demo.csv" -Raw
 $first=Invoke-RestMethod "$BaseUrl/api/batches" -Method Post -Headers $headers -ContentType 'text/csv' -Body $csv
 $id=$first.id

@@ -1,0 +1,81 @@
+name: billing-feed-reconciler
+
+# Standalone production preparation. Do not merge with the development Compose file.
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+services:
+  sql:
+    image: ${SQL_IMAGE:?Set a reviewed SQL Server 2022 image digest}
+    restart: unless-stopped
+    env_file: [sql.private.env]
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_MEMORY_LIMIT_MB: "1536"
+    mem_limit: 2560m
+    volumes:
+      - sql-data:/var/opt/mssql
+    networks: [backend]
+    logging: *logging
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+  migrate:
+    image: ${APP_IMAGE:?Set the reviewed reconciler image digest}
+    profiles: [tools]
+    command: ["--migrate"]
+    env_file: [migration.private.env]
+    mem_limit: 512m
+    networks: [backend]
+    logging: *logging
+    depends_on:
+      sql: {condition: service_healthy}
+  mock:
+    image: ${MOCK_IMAGE:?Set the reviewed mock image digest}
+    restart: unless-stopped
+    environment:
+      FailOnce: ${MOCK_FAIL_ONCE:-false}
+    mem_limit: 256m
+    networks: [backend]
+    logging: *logging
+  app:
+    image: ${APP_IMAGE:?Set the reviewed reconciler image digest}
+    restart: unless-stopped
+    env_file: [app.private.env]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Payments__BaseUrl: http://mock:8080/
+    mem_limit: 512m
+    networks: [backend]
+    logging: *logging
+    depends_on:
+      sql: {condition: service_healthy}
+      mock: {condition: service_started}
+  proxy:
+    image: ${CADDY_IMAGE:?Set a reviewed Caddy 2 image digest}
+    restart: unless-stopped
+    environment:
+      SITE_HOST: ${SITE_HOST:?Set the public DNS hostname}
+    mem_limit: 128m
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge, backend]
+    logging: *logging
+    depends_on: [app]
+
+networks:
+  edge:
+  backend:
+    internal: true
+volumes:
+  sql-data:
+  caddy-data:
+  caddy-config:

@@ -1,8 +1,8 @@
 # Billing Feed Reconciler
 
-A personal backend portfolio project in C#, ASP.NET Core 10 and SQL Server. A billing CSV and a synthetic payment feed disagree; the application explains discrepancies and safely retries failed imports. Individually built, project class **Personal**, no coursework provenance. All supplied records are synthetic.
+An independently built backend portfolio project in C#, ASP.NET Core 10 and SQL Server. A billing CSV and a synthetic payment feed disagree; the application explains discrepancies and safely retries failed imports. Individually built, use-case class **Industry**, no coursework provenance. All supplied records are synthetic.
 
-**Status:** public source, **31 passing CI tests**, actual SQL Server integration and container HTTP recovery/rerun verified. Browser interaction and deployment remain unverified. See [verification](docs/verification.md).
+**Status:** public baseline has **31 passing CI tests**, actual SQL Server integration and container HTTP recovery/rerun verified. Health-check and OVHcloud VPS-1 deployment preparation have separate local evidence; the OVH topology is not yet published or deployed. OVHcloud Singapore was approved at CAD 8.25/month total; payment is validated and server delivery is pending. Browser interaction and deployment remain unverified. See [verification](docs/verification.md).
 
 [Repository](https://github.com/Duonye/billing-feed-reconciler) · [Passing SQL/container CI](https://github.com/Duonye/billing-feed-reconciler/actions/runs/48866169115) · [Saved synthetic demo evidence](docs/evidence/ci-demo.json). No hosted application has been deployed.
 
@@ -51,6 +51,8 @@ The migration command is intentionally separate from application startup. Do not
 - [Verification and evidence](docs/verification.md)
 - [Recovery runbook](docs/recovery.md)
 - [Deployment options, costs and release gates](docs/deployment.md)
+- [Selected OVHcloud configuration and maintenance runbook](infra/ovh/README.md)
+- [Historical Azure preparation](infra/azure/README.md)
 - [Portfolio case study](docs/case-study.md)
 
 ## Layout
