@@ -7,7 +7,7 @@ CAD 8.25/month checkout total, then completed payment privately. OVH's detailed
 tracker confirmed delivery, and key-based SSH/server reboot were verified.
 The service is live at https://vps-61a02ffb.vps.ovh.ca/ . HTTPS API verification,
 SQL Express integration tests, concurrency, restart and backup restoration passed.
-Browser verification and screenshot remain pending. Do not purchase another VPS.
+Browser import/review/rerun and compact preview verification are complete. Do not purchase another VPS.
 
 See [OVH deployment configuration and maintenance runbook](../infra/ovh/README.md).
 The standalone Compose preparation runs a TLS reverse proxy, ASP.NET Core app,

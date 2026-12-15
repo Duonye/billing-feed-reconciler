@@ -1,0 +1,48 @@
+{
+  "preview": "Billing-Feed-Reconciler-preview.jpg",
+  "browserRerun": "Passed",
+  "observedAt": "2026-12-14T19:58:34.3581661-05:00",
+  "authentication": "Owner entered private key; value not recorded",
+  "before": {
+    "attempts": 9,
+    "payments": 4,
+    "amount": 255.0,
+    "currency": "CAD",
+    "findings": 32
+  },
+  "after": {
+    "attempts": 10,
+    "payments": 4,
+    "amount": 255.0,
+    "currency": "CAD",
+    "findings": 36
+  },
+  "url": "https://vps-61a02ffb.vps.ovh.ca/",
+  "failureHistoryVisible": "PaymentApiHttp503",
+  "browser": "Chrome",
+  "classifications": {
+    "INV-4": "AmountMismatch",
+    "INV-2": "DuplicatePayment",
+    "INV-1": "Matched",
+    "INV-3": "MissingPayment"
+  },
+  "browserReview": "Passed",
+  "browserCsvImport": "Passed: demo.csv selected and imported in Chrome after extension reconnection",
+  "imported": {
+    "attempts": 11,
+    "currency": "CAD",
+    "findings": 40,
+    "amount": 255,
+    "batchId": "c305ac0d-f08e-4b5a-9d8b-b0c3e9322756",
+    "payments": 4
+  },
+  "finalRerun": {
+    "attempts": 12,
+    "currency": "CAD",
+    "findings": 44,
+    "amount": 255,
+    "batchId": "c305ac0d-f08e-4b5a-9d8b-b0c3e9322756",
+    "payments": 4
+  },
+  "completedAt": "2026-12-15T01:00:54.4366171+00:00"
+}

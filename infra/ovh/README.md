@@ -2,8 +2,7 @@
 
 Selected 2026-12-14 for predictable cost and hands-on maintenance. Industry use
 case; independently built, synthetic data only. **Deployed and API-verified:**
-https://vps-61a02ffb.vps.ovh.ca/ . Browser import/review and preview capture are
-still pending. Cost approved: CAD 8.25 total/month at checkout.
+https://vps-61a02ffb.vps.ovh.ca/ . Browser import/review/rerun and preview capture are verified. Cost approved: CAD 8.25 total/month at checkout.
 Azure is retained as historical preparation, not the selected deployment.
 
 ## Approved cost and order status
@@ -155,7 +154,7 @@ retries, app restart persistence and SQL backup/restore/DBCC were verified.
 See [dated evidence](../../docs/verification.md) for image identities and results.
 An off-server backup was copied to the operator's Windows machine and protected
 with current-user DPAPI; decryptability was checked. This is a completed manual
-backup, not scheduled offsite protection. Browser checks, screenshot, scheduled
+backup, not scheduled offsite protection. Scheduled
 SQL backups/offsite copying, provider renewal controls and sustained load testing
 remain outstanding. Host firewall is active; provider edge-firewall configuration
 has not been verified. Do not add paid resources; portfolio changes remain out of scope.

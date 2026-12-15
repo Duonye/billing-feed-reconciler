@@ -169,3 +169,31 @@ Outstanding: browser import/review/rerun verification and screenshot, scheduled
 SQL backups/offsite transfer/retention, provider renewal controls, sustained load
 and host failure recovery timing. Browser behavior must not be inferred from
 successful HTTP scripts. No portfolio website changes or additional paid resources.
+
+### Browser verification and portfolio preview completed
+
+Chrome, authenticated by the owner without recording the key:
+
+- Refresh displayed four unique payments/CAD 255.00 and the existing batch.
+- Review displayed Matched, DuplicatePayment, MissingPayment and AmountMismatch,
+  their explanations, correlation IDs and the historical PaymentApiHttp503 failure.
+- Browser Run batch again preserved the ledger and increased attempts/findings
+  from nine/32 to ten/36.
+- Browser file selection initially failed because automatic upload permission
+  was unavailable. After Chrome reconnected, demo.csv was selected successfully;
+  no agent-driven extension permission change was made.
+- Import & reconcile reused batch c305ac0d-f08e-4b5a-9d8b-b0c3e9322756 with the same
+  four payments/CAD 255.00, 11 attempts and 40 findings. A further browser rerun
+  preserved the batch and ledger, reaching 12 attempts/44 findings. These audit
+  increases are expected and do not represent new ledger payments.
+- Captured a 1064 x 280 JPEG directly from the live results table. It shows the
+  four classifications and synthetic details; the access-key field is outside
+  the capture. No screenshot content was fabricated or edited.
+
+[Browser evidence](evidence/ovh-browser.json) and
+[compact preview](evidence/portfolio-preview.jpg) are saved with the project.
+The browser source-under-test is release commit 7d8c48b5c684e4a4461c4275753ec6f7cbbeaab2,
+which passed [CI 49373181421](https://github.com/Duonye/billing-feed-reconciler/actions/runs/49373181421).
+This follow-up changes documentation/evidence only; no application redeployment
+was necessary. Scheduled SQL/offsite backups, retention, renewal-control review
+and sustained-load/host-failure timing remain limitations, not completed work.
