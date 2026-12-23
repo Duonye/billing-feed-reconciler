@@ -1,6 +1,41 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Billing Feed Reconciler</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
-<body><main><header><span class="eyebrow">INDUSTRY USE CASE · SYNTHETIC DATA</span><h1>Billing Feed<br>Reconciler<span>.</span></h1><p class="intro">Two sources. One clear account of what happened.</p></header>
-<section class="import"><div><h2>01 / Import billing export</h2><p>Compare invoices against the payment feed. Reruns preserve the payment ledger.</p><label for="key">Access key (if enabled)</label><input id="key" type="password" autocomplete="off"><label for="file">Billing CSV · up to 500 KB</label><input id="file" type="file" accept=".csv,text/csv"><button id="import">Import & reconcile</button></div><aside><h3>Exact by design</h3><p>Invoice and payment IDs are case sensitive. CAD and USD only. Two decimal places. Partial payments require review.</p><p>Duplicate payments are flagged before amount comparison.</p></aside></section>
-<p id="message" role="status" aria-live="polite">Ready to import a synthetic billing export.</p><section><div class="section-title"><h2>02 / Payment ledger</h2><button id="refresh" class="secondary">Refresh</button></div><div id="ledger" class="ledger">No ledger loaded.</div></section>
-<section><h2>03 / Batch history</h2><div id="batches">Loading…</div></section><section id="review" hidden><div class="section-title"><h2>Reconciliation review</h2><button id="retry">Run batch again</button></div><p id="batch-id"></p><div id="attempts"></div><h3>Results by attempt</h3><div class="scroll"><table><thead><tr><th>Attempt</th><th>Invoice</th><th>Classification</th><th>Explanation</th></tr></thead><tbody id="findings"></tbody></table></div></section><footer>Billing Feed Reconciler · No live billing or payment connections.</footer></main></body></html>
+
+<body>
+<main>
+<header><h1>Billing Feed Reconciler</h1><span class="eyebrow">Synthetic data</span></header>
+<p id="message" role="status" aria-live="polite">Ready to import a synthetic billing export.</p>
+
+<section class="import">
+<div>
+<h2>Import billing CSV</h2>
+<p>Compare invoices against the payment feed. Reruns preserve the payment ledger.</p>
+<label for="key">Access key (if enabled)</label>
+<input id="key" type="password" autocomplete="off">
+<label for="file">Billing CSV · up to 500 KB</label>
+<input id="file" type="file" accept=".csv,text/csv">
+<button id="import">Import &amp; reconcile</button></div>
+<aside>
+<h3>Matching rules</h3>
+<p>Invoice and payment IDs are case sensitive. CAD and USD only. Two decimal places. Partial payments require review.</p>
+<p>Duplicate payments are flagged before amount comparison.</p></aside></section>
+
+
+<section>
+<div class="section-title">
+<h2>Payment ledger</h2>
+<button id="refresh" class="secondary">Refresh</button></div>
+<div id="ledger" class="ledger">No ledger loaded.</div></section>
+
+<section id="batches-panel">
+<h2>Batch history</h2>
+<div id="batches">Loading…</div></section>
+<section id="review" hidden>
+<div class="section-title">
+<h2>Reconciliation review</h2>
+<button id="retry">Run batch again</button></div>
+<p id="batch-id"></p>
+<div id="attempts"></div>
+<h3>Results by attempt</h3>
+<div class="scroll"><table><thead><tr><th>Attempt</th><th>Invoice</th><th>Classification</th><th>Explanation</th></tr></thead><tbody id="findings"></tbody></table></div></section>
+<footer>Billing Feed Reconciler · No live billing or payment connections.</footer></main></body></html>
